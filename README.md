@@ -4,7 +4,7 @@
 
 ![Overview of the Microsoft Defender for Office 365 Detections and Insights dashboard for Splunk](images/overview-mdo-insights-for-splunk.png)
 
-> **Disclaimer.** This dashboard is developed by a Microsoft Product Manager, however it is not an official Microsoft or Splunk product, and is not endorsed or supported by either. It is an independent community example. "Microsoft Defender for Office 365" and "Splunk" are trademarks of their respective owners, used here only to describe what the dashboard works with. Provided as-is under the MIT license. For official, in-product email security reporting, use the reporting built into Microsoft Defender for Office 365.
+> *An independent community project, not endorsed by or affiliated with Microsoft or Splunk. Provided as-is under the [MIT license](LICENSE); product names and trademarks belong to their respective owners.*
 
 ## What this is
 
