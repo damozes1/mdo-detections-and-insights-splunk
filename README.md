@@ -104,6 +104,8 @@ Two ways to install: the packaged Splunk app, or a raw dashboard import. The app
 
 ### Option A - Install the packaged app (recommended)
 
+> **On Splunk Cloud:** if you don't see the **Install app from file** option (some Cloud stacks, such as single-instance trials, don't offer it), use **Option B** below instead.
+
 1. Download the app package **`mdo_detections_insights-1.0.0.spl`**: use the [direct download](https://github.com/damozes1/mdo-detections-and-insights-splunk/releases/latest/download/mdo_detections_insights-1.0.0.spl), or open the [latest release](https://github.com/damozes1/mdo-detections-and-insights-splunk/releases/latest) and get it from the **Assets** section (it is a release asset, not a file in the repository tree).
 2. In Splunk, go to **Apps -> Manage Apps -> Install app from file**, upload the `.spl`, and restart Splunk if prompted.
    > **Restart registers the app icon.** Splunk loads app static assets at startup, so the app's icon appears after a restart. The dashboard itself works immediately.
