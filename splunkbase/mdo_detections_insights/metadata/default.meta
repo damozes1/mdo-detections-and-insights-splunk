@@ -1,7 +1,0 @@
-#
-# default.meta - access and export for the app's knowledge objects.
-# Objects stay app-local (no global export); all users can read.
-#
-
-[]
-access = read : [ * ], write : [ admin, sc_admin, power ]
