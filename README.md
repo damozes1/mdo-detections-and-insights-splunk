@@ -75,6 +75,8 @@ This repository contains the **dashboard only**. It expects your Microsoft Defen
 - **(Optional) Defender incidents in a Splunk index** for the SOC Insights tab, via the Splunk Add-on for Microsoft Security (app 6207) in Graph API mode. Without it, that one tab stays empty.
 - **Splunk Dashboard Studio** (Splunk Cloud, or Splunk Enterprise 9.x or later).
 
+> **How many add-ons?** On **Splunk Enterprise (self-hosted)**, app 6207 alone is enough - it streams both the Advanced Hunting data (its Microsoft Defender Event Hub input) and the Defender incidents (its Graph API input). On **Splunk Cloud**, app 3110 streams the Advanced Hunting data (over 443); add app 6207 only if you want incidents for the SOC Insights tab. 6207's Event Hub input uses native AMQP ports (5671/5672) that Splunk Cloud blocks by default, which is why 3110 handles the stream there.
+
 The dashboard expects the standard Advanced Hunting shape that both add-ons produce: events tagged `category="AdvancedHunting-<Table>"` with the row payload under `properties.*`.
 
 Setting up the streaming pipeline (Event Hub, Entra app, Defender streaming, the add-on inputs) is out of scope for this repository. See Microsoft's and Splunk's own documentation:
