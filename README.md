@@ -87,9 +87,9 @@ Setting up the streaming pipeline (Event Hub, Entra app, Defender streaming, the
 
 ## Set up the dashboard
 
-Two ways to install: the packaged Splunk app, or a raw dashboard import. The app is the simplest - it bundles the dashboard, its navigation, and the two macros. Either way, the dashboard reads its data through two search macros (`mdo_index`, `mdo_incident_index`), so pointing those at your indexes is the one thing you set per environment.
+Two ways to install: the packaged Splunk app, or a raw dashboard import. The app bundles the dashboard, its navigation, and the two macros; the JSON import is a quick paste into Dashboard Studio. Either way, the dashboard reads its data through two search macros (`mdo_index`, `mdo_incident_index`), so pointing those at your indexes is the one thing you set per environment.
 
-### Option A - Install the packaged app (recommended)
+### Option A - Install the packaged app
 
 > **On Splunk Cloud:** if you don't see the **Install app from file** option (some Cloud stacks, such as single-instance trials, don't offer it), use **Option B** below instead.
 
