@@ -83,21 +83,6 @@ Setting up the streaming pipeline (Event Hub, Entra app, Defender streaming, the
 - [Configure streaming to an Event Hub](https://learn.microsoft.com/defender-xdr/streaming-api-event-hub)
 - [Splunk Add-on for Microsoft Cloud Services](https://splunkbase.splunk.com/app/3110) and [Splunk Add-on for Microsoft Security](https://splunkbase.splunk.com/app/6207)
 
-## Advanced Hunting tables used
-
-The dashboard reads the following Microsoft Defender XDR Advanced Hunting tables from your stream index. **If a table is not streamed into your index, the visuals that depend on it simply show no data - this is not an error, and the rest of the dashboard is unaffected.** A common case is `CloudAppEvents`, which is high-volume and is sometimes not streamed (or is filtered) to control ingest cost.
-
-| Table | Powers | If not streamed |
-|---|---|---|
-| `EmailEvents` | Core email detections and KPIs across most tabs (Executive Summary, Malware, Phish, Impersonation & BEC, Spam, Top Users, Overrides) | Most of the dashboard shows no data |
-| `EmailPostDeliveryEvents` | ZAP actions and the Post-Delivery & Quarantine tab; part of Executive effectiveness | Post-delivery, ZAP and quarantine visuals are empty |
-| `EmailUrlInfo` | URL analysis on the URL & Clicks tab | URL visuals are empty |
-| `UrlClickEvents` | URL click-through on the URL & Clicks tab | Click visuals are empty |
-| `CloudAppEvents` | Admin and user submissions (FN & FP Submissions tabs), the interim File-Malware tab, and admin-submission parts of Spam and Executive effectiveness | Those tabs and visuals are empty (see the high-volume note above) |
-| `AlertEvidence` | Automated investigation and response parts of the SOC Insights tab | Those SOC visuals are empty |
-
-The SOC Insights tab's incident metrics come from the Defender incidents pipeline (`mdo_incident_index`), not an Advanced Hunting table.
-
 ## Set up the dashboard
 
 Two ways to install: the packaged Splunk app, or a raw dashboard import. The app is the simplest - it bundles the dashboard, its navigation, and the two macros. Either way, the dashboard reads its data through two search macros (`mdo_index`, `mdo_incident_index`), so pointing those at your indexes is the one thing you set per environment.
@@ -149,6 +134,21 @@ The first returns email rows (with fields like `properties.ThreatTypes`); the se
 - **Every panel is empty.** The macros are not pointing at the right index, or the data is not flowing yet. Run the validation searches and confirm your input's destination index matches the macro.
 - **Header text is invisible (white-on-white).** The dashboard is on the Dark theme. In the dashboard editor's top toolbar, open the theme dropdown (shows **Light / Dark**, next to the zoom control) and choose **Light**, then **Save**.
 - **SOC Insights tab is empty.** The incidents index/macro is not set, or there are no Defender for Office 365 incidents in the selected time range.
+
+## Advanced Hunting tables used
+
+The dashboard reads the following Microsoft Defender XDR Advanced Hunting tables from your stream index. **If a table is not streamed into your index, the visuals that depend on it simply show no data - this is not an error, and the rest of the dashboard is unaffected.** A common case is `CloudAppEvents`, which is high-volume and is sometimes not streamed (or is filtered) to control ingest cost.
+
+| Table | Powers | If not streamed |
+|---|---|---|
+| `EmailEvents` | Core email detections and KPIs across most tabs (Executive Summary, Malware, Phish, Impersonation & BEC, Spam, Top Users, Overrides) | Most of the dashboard shows no data |
+| `EmailPostDeliveryEvents` | ZAP actions and the Post-Delivery & Quarantine tab; part of Executive effectiveness | Post-delivery, ZAP and quarantine visuals are empty |
+| `EmailUrlInfo` | URL analysis on the URL & Clicks tab | URL visuals are empty |
+| `UrlClickEvents` | URL click-through on the URL & Clicks tab | Click visuals are empty |
+| `CloudAppEvents` | Admin and user submissions (FN & FP Submissions tabs), the interim File-Malware tab, and admin-submission parts of Spam and Executive effectiveness | Those tabs and visuals are empty (see the high-volume note above) |
+| `AlertEvidence` | Automated investigation and response parts of the SOC Insights tab | Those SOC visuals are empty |
+
+The SOC Insights tab's incident metrics come from the Defender incidents pipeline (`mdo_incident_index`), not an Advanced Hunting table.
 
 ## Notes
 
